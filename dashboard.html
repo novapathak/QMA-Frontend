@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantity Measurement - Dashboard</title>
+    <link rel="stylesheet" href="./dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Quantity Measurement</h1>
+      <div class="topbar-right">
+        <span id="welcomeText" class="welcome">Welcome</span>
+        <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-wrap">
+      <section id="typeGrid" class="type-grid"></section>
+
+      <section class="logic-card">
+        <div class="tab-row">
+          <button class="logic-tab active" data-action="comparison" type="button">⚖ Compare</button>
+          <button class="logic-tab" data-action="conversion" type="button">🔄 Convert</button>
+          <button class="logic-tab" data-action="arithmetic" type="button">➗ Arithmetic</button>
+        </div>
+
+        <p id="metaNotice" class="meta-notice" hidden></p>
+        <p id="dashError" class="dash-error" hidden></p>
+
+        <form id="logicForm" class="logic-form">
+          <div class="field-block">
+            <label for="value1">Value 1</label>
+            <div class="field-row">
+              <input id="value1" type="number" step="any" placeholder="Enter value" />
+              <select id="unit1"></select>
+            </div>
+          </div>
+
+          <div id="operatorView" class="operator-view">vs</div>
+
+          <div id="value2Block" class="field-block">
+            <label for="value2">Value 2</label>
+            <div class="field-row">
+              <input id="value2" type="number" step="any" placeholder="Enter value" />
+              <select id="unit2"></select>
+            </div>
+          </div>
+
+          <div id="targetUnitBlock" class="field-block" hidden>
+            <label for="targetUnit">Target Unit</label>
+            <select id="targetUnit"></select>
+          </div>
+
+          <div id="operatorBlock" class="field-block" hidden>
+            <label for="operator">Operator</label>
+            <select id="operator">
+              <option value="+">+</option>
+              <option value="-">-</option>
+              <option value="*">*</option>
+              <option value="/">/</option>
+            </select>
+          </div>
+
+          <button id="executeBtn" class="execute-btn" type="submit">▶ Execute</button>
+        </form>
+
+        <section id="resultSection" class="result-section" hidden>
+          <h3>✅ Result</h3>
+          <p id="resultText" class="result-text"></p>
+          <p id="resultValue" class="result-value"></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="./dashboard.js" defer></script>
+  </body>
+</html>

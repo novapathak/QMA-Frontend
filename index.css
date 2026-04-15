@@ -1,0 +1,178 @@
+:root {
+  --bg: #f4f2f3;
+  --card: #ffffff;
+  --panel: #d9f1ef;
+  --text: #2c2c2c;
+  --muted: #6a6a6a;
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --border: #ded8e7;
+  --error: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: min(960px, 100%);
+  display: grid;
+  grid-template-columns: 40% 60%;
+  background: var(--card);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(75, 65, 110, 0.15);
+}
+
+.auth-left {
+  background: linear-gradient(160deg, #d8f2ef, #bee9e3);
+  padding: 30px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-panel {
+  text-align: center;
+}
+
+.brand-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: #ffffff;
+  font-size: 34px;
+}
+
+.brand-panel h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.brand-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.auth-right {
+  padding: 28px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.tab {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 0 0 6px;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary-dark);
+}
+
+.notice,
+.error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+
+.notice {
+  background: #ecfeff;
+  border: 1px solid #67e8f9;
+}
+
+.error {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: var(--error);
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.form input:focus {
+  outline: 2px solid rgba(13, 148, 136, 0.25);
+  border-color: var(--primary);
+}
+
+.primary-btn,
+.secondary-btn {
+  border: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .auth-card {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-left {
+    padding: 20px;
+  }
+}

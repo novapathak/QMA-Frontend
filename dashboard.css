@@ -1,0 +1,251 @@
+:root {
+  --bg: #f4f2f3;
+  --card: #eeebf4;
+  --white: #ffffff;
+  --text: #2c2c2c;
+  --muted: #666;
+  --primary: #6b5ca5;
+  --primary-dark: #574792;
+  --border: #d9d2e7;
+  --error: #dc2626;
+  --success: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  background: #ece8f3;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: 34px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcome {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.logout-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+.dashboard-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.type-btn {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 14px;
+  background: var(--white);
+  cursor: pointer;
+  text-align: center;
+}
+
+.type-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(96, 80, 160, 0.25);
+}
+
+.type-badge {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.type-label {
+  font-weight: 700;
+}
+
+.logic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.tab-row {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.logic-tab {
+  border: 0;
+  background: transparent;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.logic-tab.active {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary-dark);
+}
+
+.logic-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.meta-notice,
+.dash-error {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.meta-notice {
+  background: #eef9ff;
+  border: 1px solid #bae6fd;
+}
+
+.dash-error {
+  background: #fee2e2;
+  color: var(--error);
+  border: 1px solid #fecaca;
+}
+
+.logic-form {
+  display: grid;
+  gap: 14px;
+}
+
+.field-block {
+  display: grid;
+  gap: 8px;
+}
+
+.field-block label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+
+input,
+select {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(107, 92, 165, 0.2);
+  border-color: var(--primary);
+}
+
+.operator-view {
+  text-align: center;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.execute-btn {
+  justify-self: start;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+.result-section {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f8f5ff;
+  border: 1px solid #ddd2fa;
+}
+
+.result-section h3 {
+  margin: 0 0 10px;
+}
+
+.result-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.result-value {
+  margin: 10px 0 0;
+  font-weight: 800;
+  color: var(--success);
+  font-size: 22px;
+}
+
+@media (max-width: 960px) {
+  .type-grid {
+    grid-template-columns: repeat(2, minmax(130px, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    padding: 12px;
+  }
+
+  .topbar h1 {
+    font-size: 26px;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
